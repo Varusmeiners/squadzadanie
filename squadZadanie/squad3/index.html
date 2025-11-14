@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zamiana pierwszych liter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        input {
+            margin: 5px 0;
+            padding: 5px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 8px 12px;
+        }
+        #wynik {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<h2>Zamiana pierwszych liter dwóch słów</h2>
+<label>Pierwsze słowo: <input type="text" id="s1"></label><br>
+<label>Drugie słowo: <input type="text" id="s2"></label><br>
+<button id="zamien">Zamień litery</button>
+<div id="wynik"></div>
+<script>
+document.getElementById("zamien").addEventListener("click", function() {
+    let s1 = document.getElementById("s1").value.trim();
+    let s2 = document.getElementById("s2").value.trim();
+    let wynik = document.getElementById("wynik");
+    if (s1.length === 0 || s2.length === 0) {
+        wynik.innerHTML = "Podaj dwa słowa!";
+        return;
+    }
+    let first1 = s1.charAt(0);
+    let first2 = s2.charAt(0);
+    let rest1 = s1.slice(1);
+    let rest2 = s2.slice(1);
+    let newWord1 = first2 + rest1;
+    let newWord2 = first1 + rest2;
+    wynik.innerHTML = newWord1 + " " + newWord2;
+});
+</script>
+
+</body>
+</html>

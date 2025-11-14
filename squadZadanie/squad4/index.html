@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Najmniejsza i największa liczba</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        input {
+            padding: 5px;
+            margin-bottom: 5px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 8px 12px;
+        }
+        #wynik {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<h2>Znajdź najmniejszą i największą liczbę</h2>
+<label>a <input type="number" id="n1"></label><br>
+<label>b <input type="number" id="n2"></label><br>
+<label>c <input type="number" id="n3"></label><br>
+<button id="sprawdz">Sprawdź</button>
+<div id="wynik"></div>
+<script>
+document.getElementById("sprawdz").addEventListener("click", function() {
+    let a = parseFloat(document.getElementById("n1").value);
+    let b = parseFloat(document.getElementById("n2").value);
+    let c = parseFloat(document.getElementById("n3").value);
+    let wynik = document.getElementById("wynik");
+    if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        wynik.innerHTML = "normalne liczby prosze";
+        return;
+    }
+    let min = Math.min(a, b, c);
+    let max = Math.max(a, b, c);
+    wynik.innerHTML = "- " + min + "<br>+" + max;
+});
+</script>
+
+</body>
+</html>

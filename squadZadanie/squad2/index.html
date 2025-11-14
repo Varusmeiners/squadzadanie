@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Wyrocznia delficka</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        input {
+            margin: 5px 0;
+            padding: 5px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 8px 12px;
+        }
+        #wynik {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<h2>To ja, przemożna Pytia – zadaj mi w myślach pytanie, a ja odpowiem czy to o czym pomyślałeś się spełni</h2>
+<button id="sprawdz">Sprawdź</button>
+<div id="wynik"></div>
+<script>
+document.getElementById("sprawdz").addEventListener("click", function() {
+    let procent = Math.floor(Math.random() * 100) + 1;
+    let wynik = document.getElementById("wynik");
+    wynik.innerHTML = "Prawdopodobieństwo, że tak będzie wynosi: " + procent + "%";
+    if (procent <= 33) {
+        wynik.style.color = "red";
+    } 
+    else if (procent <= 66) {
+        wynik.style.color = "blue";
+    } 
+    else {
+        wynik.style.color = "green";
+    }
+});
+</script>
+
+</body>
+</html>

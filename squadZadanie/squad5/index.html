@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Sprawdzanie napisu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        input {
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+        #wynik {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<h2>Sprawdź napis</h2>
+<label>Podaj napis: <input type="text" id="tekst"></label><br>
+<button id="sprawdz">Sprawdź</button>
+<div id="wynik"></div>
+
+<script>
+document.getElementById("sprawdz").addEventListener("click", function() {
+    let txt = document.getElementById("tekst").value.trim();
+    let wynik = document.getElementById("wynik");
+    let ma6Znakow = txt.length >= 6;
+    let konczySięKot = txt.endsWith("kot");
+    let komunikat = "";
+    if (ma6Znakow && konczySięKot) {
+        komunikat = "• Napis ma co najmniej 6 znaków <br>• Kończy się napisem 'kot' ";
+    }
+    else if (ma6Znakow && !konczySięKot) {
+        komunikat = "• Napis ma co najmniej 6 znaków <br>• Nie kończy się napisem 'kot' ";
+    }
+    else if (!ma6Znakow && konczySięKot) {
+        komunikat = "• Napis nie ma co najmniej 6 znaków <br>• Kończy się napisem 'kot' ";
+    }
+    else {
+        komunikat = "• Napis nie ma co najmniej 6 znaków <br>• Nie kończy się napisem 'kot' ";
+    } 
+    wynik.innerHTML = komunikat;
+});
+</script>
+
+</body>
+</html>
